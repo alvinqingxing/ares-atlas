@@ -86,7 +86,7 @@ Because Ares Atlas is a pure static frontend, the built `dist/` folder can be de
 
 ## Credits
 
-Created by [Alvin Lim Cheng Hin](https://alvinlim.dev). Inspired by Kim Stanley Robinson's *Mars* trilogy (*Red Mars*, *Green Mars*, *Blue Mars*).
+Created by [Alvin Cheng-Hin Lim](https://alvinlim.dev). Inspired by Kim Stanley Robinson's *Mars* trilogy (*Red Mars*, *Green Mars*, *Blue Mars*).
 
 ## License
 
