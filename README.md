@@ -1,5 +1,7 @@
 # Ares Atlas
 
+**Live site:** [ares-atlas.com](https://ares-atlas.com)
+
 An interactive 3D terraforming atlas of Mars chronicling Kim Stanley Robinson's *Mars* trilogy (*Red Mars*, *Green Mars*, and *Blue Mars*) from **2027 to 2212**.
 
 Built as a fast, self-contained static web app using **React 19**, **TypeScript**, **Tailwind CSS v4**, and **vanilla Three.js**—with procedurally generated MOLA-inspired topography, custom GLSL planetary shaders, and procedural 3D orbital megastructures. No backend or API keys required.
