@@ -84,10 +84,6 @@ Because Ares Atlas is a pure static frontend, the built `dist/` folder can be de
 └── package.json
 ```
 
-## Credits
-
-Created by [Alvin Cheng-Hin Lim](https://alvinlim.dev). Inspired by Kim Stanley Robinson's *Mars* trilogy (*Red Mars*, *Green Mars*, *Blue Mars*).
-
 ## License
 
 This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
