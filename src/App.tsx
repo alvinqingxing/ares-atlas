@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BarChart3,
+  BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -31,6 +32,7 @@ import {
   getMarsStateForYear,
   MAP_MARKERS,
   MILESTONES,
+  POLITICAL_MILESTONE_IDS,
   YEAR_MAX,
   YEAR_MIN,
   type LightingMode,
@@ -44,16 +46,9 @@ import { DetailSheet } from './components/DetailSheet';
 import { AtlasSheet } from './components/AtlasSheet';
 import { StatsSheet } from './components/StatsSheet';
 import { AboutSheet } from './components/AboutSheet';
+import { EventsModal } from './components/EventsModal';
 
 const WELCOME_STORAGE_KEY = 'ares-atlas-welcome-seen';
-
-const POLITICAL_MILESTONE_IDS = new Set([
-  'first-revolution',
-  'dorsa-brevia',
-  'second-revolution',
-  'pavonis-congress',
-  'blue-mars-reunion',
-]);
 
 const PLAYBACK_SPEEDS = [0.5, 1, 2] as const;
 const VIEW_MODES: MapViewMode[] = ['natural', 'elevation', 'temperature', 'water'];
@@ -139,12 +134,21 @@ export default function App() {
 
   const [selectedMarker, setSelectedMarker] = useState<MapMarker | null>(null);
   const [selectedMilestone, setSelectedMilestone] = useState<TimelineMilestone | null>(null);
+  const [eventsOpen, setEventsOpen] = useState<boolean>(false);
   const [atlasOpen, setAtlasOpen] = useState<boolean>(false);
   const [statsOpen, setStatsOpen] = useState<boolean>(false);
   const [aboutOpen, setAboutOpen] = useState<boolean>(() =>
     shouldShowWelcomeInitially(initialUrl.hasExplicitParams)
   );
   const [contextLost, setContextLost] = useState<boolean>(false);
+
+  const openEventsModal = useCallback(() => {
+    setSelectedMarker(null);
+    setSelectedMilestone(null);
+    setAtlasOpen(false);
+    setStatsOpen(false);
+    setEventsOpen(true);
+  }, []);
 
   const dismissAbout = useCallback(() => {
     setAboutOpen(false);
@@ -334,7 +338,9 @@ export default function App() {
   });
   keyboardStateRef.current = {
     year,
-    modalOpen: Boolean(selectedMarker || selectedMilestone || atlasOpen || statsOpen || aboutOpen),
+    modalOpen: Boolean(
+      selectedMarker || selectedMilestone || eventsOpen || atlasOpen || statsOpen || aboutOpen
+    ),
     stepMilestone,
   };
 
@@ -350,6 +356,9 @@ export default function App() {
       }
       if (e.key === 'h' || e.key === 'H') {
         setDockExpanded((v) => !v);
+      } else if (e.key === 'e' || e.key === 'E') {
+        e.preventDefault();
+        setEventsOpen(true);
       } else if (e.key === ' ') {
         e.preventDefault();
         setIsPlaying((v) => {
@@ -575,6 +584,16 @@ export default function App() {
           </button>
           <button
             type="button"
+            onClick={openEventsModal}
+            aria-label="Browse all timeline events"
+            title="Browse all timeline events (E)"
+            className="min-h-[40px] px-2 sm:px-3 rounded-lg text-xs font-medium text-[#E5E7EB] hover:bg-white/10 transition-colors inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+          >
+            <BookOpen className="w-4 h-4" />
+            <span className="hidden sm:inline">Events</span>
+          </button>
+          <button
+            type="button"
             onClick={() => setAtlasOpen(true)}
             aria-label="Open atlas index"
             className="min-h-[40px] px-2 sm:px-3 rounded-lg text-xs font-medium text-[#E5E7EB] hover:bg-white/10 transition-colors inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
@@ -792,6 +811,16 @@ export default function App() {
             </button>
 
             <div className="flex items-center gap-0.5 shrink-0">
+              <button
+                type="button"
+                onClick={openEventsModal}
+                aria-label="Browse all timeline events"
+                title="Browse all timeline events (E)"
+                className="min-h-[38px] px-2.5 mr-1 rounded-lg bg-white/8 hover:bg-white/14 border border-white/10 text-xs font-medium text-[#E5E7EB] hover:text-white transition-colors inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">All events</span>
+              </button>
               <button
                 type="button"
                 onClick={() =>
@@ -1133,6 +1162,19 @@ export default function App() {
           engineRef.current?.setYear(YEAR_MIN);
           engineRef.current?.resetView();
           setIsPlaying(true);
+        }}
+      />
+
+      {/* Dedicated Timeline Events Chronicle Modal */}
+      <EventsModal
+        open={eventsOpen}
+        currentYear={year}
+        activeMilestoneId={activeMilestone.id}
+        onClose={() => setEventsOpen(false)}
+        onSelectEvent={(m) => {
+          jumpToMilestone(m);
+          setSelectedMarker(null);
+          setSelectedMilestone(null);
         }}
       />
 

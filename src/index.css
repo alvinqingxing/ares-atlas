@@ -114,6 +114,49 @@
   border-radius: 9999px;
 }
 
+/* Native top-layer modal dialog (bottom sheet on mobile, centered split modal on desktop) */
+dialog.ares-dialog {
+  padding: 0;
+  color: #f3f4f6;
+  background: rgba(11, 15, 23, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 0;
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+  width: 100%;
+  max-width: 100vw;
+  max-height: 88dvh;
+  margin: auto 0 0 0;
+  overflow: hidden;
+}
+
+dialog.ares-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.ares-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.ares-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 768px) {
+  dialog.ares-dialog {
+    width: min(880px, calc(100vw - 2.5rem));
+    height: min(86dvh, 720px);
+    max-height: min(86dvh, 720px);
+    margin: auto;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;

@@ -456,6 +456,14 @@ export interface TimelineMilestone {
   cameraDist: number;
 }
 
+export const POLITICAL_MILESTONE_IDS = new Set([
+  'first-revolution',
+  'dorsa-brevia',
+  'second-revolution',
+  'pavonis-congress',
+  'blue-mars-reunion',
+]);
+
 export const MILESTONES: TimelineMilestone[] = [
   // ---- RED MARS (6) ----
   {

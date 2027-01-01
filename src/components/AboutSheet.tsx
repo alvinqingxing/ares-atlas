@@ -189,6 +189,12 @@ export function AboutSheet({ open, onClose, onStartTour, onJumpEra }: AboutSheet
             </span>
             <span>
               <kbd className="px-1.5 py-0.5 rounded bg-white/8 text-[#E5E7EB] font-mono text-[10px]">
+                E
+              </kbd>{' '}
+              All events
+            </span>
+            <span>
+              <kbd className="px-1.5 py-0.5 rounded bg-white/8 text-[#E5E7EB] font-mono text-[10px]">
                 H
               </kbd>{' '}
               Toggle timeline
